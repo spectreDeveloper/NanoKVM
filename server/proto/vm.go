@@ -105,6 +105,11 @@ type GetSSHStateRsp struct {
 	Enabled bool `json:"enabled"`
 }
 
+type GetMicrophoneBlockStateRsp struct {
+	Blocked bool     `json:"blocked"`
+	Tools   []string `json:"tools"`
+}
+
 type GetSwapRsp struct {
 	Size int64 `json:"size"` // unit: MB
 }

@@ -45,6 +45,10 @@ func vmRouter(r *gin.Engine) {
 	api.POST("/vm/ssh/enable", service.EnableSSH)   // enable SSH
 	api.POST("/vm/ssh/disable", service.DisableSSH) // disable SSH
 
+	api.GET("/vm/microphone", service.GetMicrophoneBlockState)    // get microphone block state
+	api.POST("/vm/microphone/block", service.BlockMicrophone)     // block microphone input
+	api.POST("/vm/microphone/unblock", service.UnblockMicrophone) // unblock microphone input
+
 	api.GET("/vm/swap", service.GetSwap)  // get swap file size
 	api.POST("/vm/swap", service.SetSwap) // set swap file size
 

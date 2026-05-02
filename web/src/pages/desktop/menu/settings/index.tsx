@@ -5,6 +5,7 @@ import { useSetAtom } from 'jotai';
 import {
   BadgeInfoIcon,
   CircleArrowUpIcon,
+  MonitorIcon,
   PaletteIcon,
   SettingsIcon,
   ShieldCheckIcon,
@@ -27,6 +28,7 @@ import { Appearance } from './appearance';
 import { Device } from './device';
 import { Tailscale } from './tailscale';
 import { Update } from './update';
+import { VNC } from './vnc';
 import { WireGuard } from './wireguard';
 
 export const Settings = () => {
@@ -53,6 +55,11 @@ export const Settings = () => {
       id: 'wireguard',
       icon: <ShieldCheckIcon size={16} />,
       component: <WireGuard />
+    },
+    {
+      id: 'vnc',
+      icon: <MonitorIcon size={16} />,
+      component: <VNC />
     },
     {
       id: 'update',

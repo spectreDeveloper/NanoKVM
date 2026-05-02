@@ -100,6 +100,21 @@ export function disableSSH() {
   return http.post('/api/vm/ssh/disable');
 }
 
+// get microphone block state
+export function getMicrophoneBlockState() {
+  return http.get('/api/vm/microphone');
+}
+
+// block microphone input
+export function blockMicrophone() {
+  return http.post('/api/vm/microphone/block');
+}
+
+// unblock microphone input
+export function unblockMicrophone() {
+  return http.post('/api/vm/microphone/unblock');
+}
+
 // get swap file size
 export function getSwap() {
   return http.get('/api/vm/swap');

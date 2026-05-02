@@ -82,7 +82,7 @@ Choose the NanoKVM model that best fits your deployment:
 
 ## 🔐 Security-Focused Fork Additions
 
-This fork adds a native WireGuard management page for NanoKVM custom firmware builds.
+This fork adds native security controls for NanoKVM custom firmware builds.
 
 WireGuard UI:
 
@@ -95,7 +95,25 @@ WireGuard UI:
 - Shows public key, latest handshake, RX/TX counters and runtime state
 - Avoids automatic firewall lockout rules; restrict LAN access only after VPN access is confirmed
 
+Microphone hardening:
+
+- New device setting: `Settings -> Device -> Microphone block`
+- Installs `/etc/init.d/S20micblock` to re-apply the block on boot
+- Stops common local recorder processes and mutes ALSA capture controls where available
+- Disables regular capture binaries such as `arecord` and `tinycap` without following symlinks
+- Keeps the control reversible from the UI for development and lab images
+
+VNC bridge:
+
+- New settings page: `Settings -> VNC`
+- Adds an experimental RFB/VNC bridge for clients such as TigerVNC or RealVNC
+- Uses VNC authentication and requires a password before start
+- Binds to `127.0.0.1:5900` by default; expose it through WireGuard or SSH tunneling
+- Streams the existing KVM MJPEG capture as raw VNC framebuffer updates and maps VNC input to NanoKVM HID
+
 See [WIREGUARD_UI.md](WIREGUARD_UI.md) for implementation and deployment details.
+See [VNC_BRIDGE.md](VNC_BRIDGE.md) for VNC limitations and safe deployment guidance.
+See [SECURITY_HARDENING.md](SECURITY_HARDENING.md) for security rationale, microphone notes, and operational guidance.
 
 ## 💻 Development
 

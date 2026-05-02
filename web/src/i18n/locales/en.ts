@@ -350,6 +350,17 @@ const en = {
           description: 'Enable mDNS discovery service',
           tip: "Turning it off if it's not needed"
         },
+        microphone: {
+          title: 'Microphone block',
+          description: 'Disable local audio capture tools and mute the onboard microphone.',
+          blocked: 'Audio capture is blocked and will be re-applied on boot.',
+          tip: 'NanoKVM Cube/Lite hardware inherits an onboard microphone from the LicheeRV Nano module. This control applies a defense-in-depth block: it mutes ALSA capture where available, stops recorder processes, and disables regular capture binaries without following symlinks.',
+          tools: 'Detected capture tools',
+          blockConfirm:
+            'Block microphone input? This will stop recorder processes, mute ALSA capture where available, and disable local capture binaries.',
+          unblockConfirm:
+            'Remove microphone block? This restores capture tool execute bits but may not restore mixer state until reboot or manual ALSA configuration.'
+        },
         hdmi: {
           description: 'Enable HDMI/monitor output'
         },
@@ -420,6 +431,9 @@ const en = {
       },
       wireguard: {
         title: 'WireGuard'
+      },
+      vnc: {
+        title: 'VNC'
       },
       update: {
         title: 'Check for Updates',

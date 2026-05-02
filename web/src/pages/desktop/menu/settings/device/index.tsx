@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Advanced } from './advanced';
 import { Hdmi } from './hdmi.tsx';
 import { Mdns } from './mdns.tsx';
+import { Microphone } from './microphone.tsx';
 import { MouseJiggler } from './mouse-jiggler.tsx';
 import { Oled } from './oled.tsx';
 import { Reboot } from './reboot.tsx';
@@ -24,6 +25,7 @@ export const Device = () => {
         <Tls />
         <Ssh />
         <Mdns />
+        <Microphone />
         <Hdmi />
         <Divider className="opacity-50" />
 

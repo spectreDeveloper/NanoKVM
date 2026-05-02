@@ -3,6 +3,7 @@ package router
 import (
 	"NanoKVM-Server/middleware"
 	"NanoKVM-Server/service/extensions/tailscale"
+	"NanoKVM-Server/service/extensions/vnc"
 	"NanoKVM-Server/service/extensions/wireguard"
 
 	"github.com/gin-gonic/gin"
@@ -12,6 +13,7 @@ func extensionsRouter(r *gin.Engine) {
 	api := r.Group("/api/extensions").Use(middleware.CheckToken())
 
 	ts := tailscale.NewService()
+	vncService := vnc.NewService()
 	wg := wireguard.NewService()
 
 	api.POST("/tailscale/install", ts.Install)     // install tailscale
@@ -32,4 +34,11 @@ func extensionsRouter(r *gin.Engine) {
 	api.POST("/wireguard/start", wg.Start)              // start wireguard
 	api.POST("/wireguard/stop", wg.Stop)                // stop wireguard
 	api.POST("/wireguard/restart", wg.Restart)          // restart wireguard
+
+	api.GET("/vnc/status", vncService.GetStatus)   // get vnc status
+	api.GET("/vnc/config", vncService.GetConfig)   // get vnc config
+	api.POST("/vnc/config", vncService.SaveConfig) // save vnc config
+	api.POST("/vnc/start", vncService.Start)       // start vnc bridge
+	api.POST("/vnc/stop", vncService.Stop)         // stop vnc bridge
+	api.POST("/vnc/restart", vncService.Restart)   // restart vnc bridge
 }
