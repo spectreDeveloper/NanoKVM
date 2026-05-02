@@ -418,6 +418,9 @@ const en = {
         okBtn: 'Yes',
         cancelBtn: 'No'
       },
+      wireguard: {
+        title: 'WireGuard'
+      },
       update: {
         title: 'Check for Updates',
         queryFailed: 'Get version failed',

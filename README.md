@@ -80,6 +80,23 @@ Choose the NanoKVM model that best fits your deployment:
 ├── ...
 ```
 
+## 🔐 Security-Focused Fork Additions
+
+This fork adds a native WireGuard management page for NanoKVM custom firmware builds.
+
+WireGuard UI:
+
+- New settings page: `Settings -> WireGuard`
+- Generates WireGuard key pairs on-device
+- Saves `/etc/wireguard/wg0.conf` without exposing the stored private key through the API
+- Saves interface metadata in `/etc/wireguard/wg0.env`
+- Installs `/etc/init.d/S45wireguard` for Buildroot startup
+- Supports start, stop, restart, status, peer endpoint, allowed IPs, keepalive and MTU
+- Shows public key, latest handshake, RX/TX counters and runtime state
+- Avoids automatic firewall lockout rules; restrict LAN access only after VPN access is confirmed
+
+See [WIREGUARD_UI.md](WIREGUARD_UI.md) for implementation and deployment details.
+
 ## 💻 Development
 
 Start with the guide that matches the part of NanoKVM you want to work on:

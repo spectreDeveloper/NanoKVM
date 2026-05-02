@@ -7,6 +7,7 @@ import {
   CircleArrowUpIcon,
   PaletteIcon,
   SettingsIcon,
+  ShieldCheckIcon,
   SmartphoneIcon,
   UserRoundIcon
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import { Appearance } from './appearance';
 import { Device } from './device';
 import { Tailscale } from './tailscale';
 import { Update } from './update';
+import { WireGuard } from './wireguard';
 
 export const Settings = () => {
   const { t } = useTranslation();
@@ -46,6 +48,11 @@ export const Settings = () => {
       id: 'tailscale',
       icon: <TailscaleIcon />,
       component: <Tailscale setIsLocked={setIsLocked} />
+    },
+    {
+      id: 'wireguard',
+      icon: <ShieldCheckIcon size={16} />,
+      component: <WireGuard />
     },
     {
       id: 'update',
