@@ -186,6 +186,20 @@ func (s *Service) GenerateKey(c *gin.Context) {
 	})
 }
 
+func (s *Service) ExportConfig(c *gin.Context) {
+	var rsp proto.Response
+
+	cfg, err := readConfig()
+	if err != nil {
+		rsp.ErrRsp(c, -1, "WireGuard is not configured")
+		return
+	}
+
+	rsp.OkRspWithData(c, &proto.ExportWireGuardConfigRsp{
+		Config: renderExportConfig(cfg),
+	})
+}
+
 func (s *Service) Start(c *gin.Context) {
 	var rsp proto.Response
 
@@ -392,6 +406,29 @@ func renderWGConfig(cfg *wireGuardConfig) string {
 	lines := []string{
 		"[Interface]",
 		fmt.Sprintf("PrivateKey = %s", cfg.PrivateKey),
+		"",
+		"[Peer]",
+		fmt.Sprintf("PublicKey = %s", cfg.PeerPublicKey),
+	}
+	if cfg.PeerPresharedKey != "" {
+		lines = append(lines, fmt.Sprintf("PresharedKey = %s", cfg.PeerPresharedKey))
+	}
+	if cfg.PeerEndpoint != "" {
+		lines = append(lines, fmt.Sprintf("Endpoint = %s", cfg.PeerEndpoint))
+	}
+	lines = append(lines, fmt.Sprintf("AllowedIPs = %s", cfg.PeerAllowedIPs))
+	if cfg.PersistentKeepalive > 0 {
+		lines = append(lines, fmt.Sprintf("PersistentKeepalive = %d", cfg.PersistentKeepalive))
+	}
+	return strings.Join(lines, "\n") + "\n"
+}
+
+func renderExportConfig(cfg *wireGuardConfig) string {
+	lines := []string{
+		"[Interface]",
+		fmt.Sprintf("PrivateKey = %s", cfg.PrivateKey),
+		fmt.Sprintf("Address = %s", cfg.Address),
+		fmt.Sprintf("MTU = %d", cfg.MTU),
 		"",
 		"[Peer]",
 		fmt.Sprintf("PublicKey = %s", cfg.PeerPublicKey),

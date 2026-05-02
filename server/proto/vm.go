@@ -110,6 +110,18 @@ type GetMicrophoneBlockStateRsp struct {
 	Tools   []string `json:"tools"`
 }
 
+type GetStatsRsp struct {
+	CPUPercent    float64 `json:"cpuPercent"`
+	MemoryTotal   uint64  `json:"memoryTotal"`
+	MemoryUsed    uint64  `json:"memoryUsed"`
+	MemoryPercent float64 `json:"memoryPercent"`
+	Load1         float64 `json:"load1"`
+	Load5         float64 `json:"load5"`
+	Load15        float64 `json:"load15"`
+	UptimeSeconds uint64  `json:"uptimeSeconds"`
+	FPS           int32   `json:"fps"`
+}
+
 type GetSwapRsp struct {
 	Size int64 `json:"size"` // unit: MB
 }

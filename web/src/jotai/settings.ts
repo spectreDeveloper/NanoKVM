@@ -11,3 +11,6 @@ export const webTitleAtom = atom('');
 
 // menu display mode: 'off' | 'auto' | 'always'
 export const menuDisplayModeAtom = atom<string>('auto');
+
+// system statistics overlay visibility
+export const statsVisibleAtom = atom(false);

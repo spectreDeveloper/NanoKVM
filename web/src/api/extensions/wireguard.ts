@@ -33,6 +33,10 @@ export type WireGuardConfig = {
   mtu: number;
 };
 
+export type WireGuardExport = {
+  config: string;
+};
+
 export function getStatus() {
   return http.get('/api/extensions/wireguard/status');
 }
@@ -43,6 +47,10 @@ export function getConfig() {
 
 export function saveConfig(config: WireGuardConfig) {
   return http.post('/api/extensions/wireguard/config', config);
+}
+
+export function exportConfig() {
+  return http.get('/api/extensions/wireguard/export');
 }
 
 export function generateKey() {

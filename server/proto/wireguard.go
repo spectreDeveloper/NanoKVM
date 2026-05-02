@@ -54,3 +54,7 @@ type GenerateWireGuardKeyRsp struct {
 	PrivateKey string `json:"privateKey"`
 	PublicKey  string `json:"publicKey"`
 }
+
+type ExportWireGuardConfigRsp struct {
+	Config string `json:"config"`
+}

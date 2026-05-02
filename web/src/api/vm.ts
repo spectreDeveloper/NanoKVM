@@ -115,6 +115,23 @@ export function unblockMicrophone() {
   return http.post('/api/vm/microphone/unblock');
 }
 
+export type SystemStats = {
+  cpuPercent: number;
+  memoryTotal: number;
+  memoryUsed: number;
+  memoryPercent: number;
+  load1: number;
+  load5: number;
+  load15: number;
+  uptimeSeconds: number;
+  fps: number;
+};
+
+// get system statistics
+export function getStats() {
+  return http.get('/api/vm/stats');
+}
+
 // get swap file size
 export function getSwap() {
   return http.get('/api/vm/swap');

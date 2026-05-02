@@ -17,6 +17,7 @@ import { Notification } from './notification.tsx';
 import { Sidebar as PicoclawSidebar } from './picoclaw';
 import { ActionOverlay } from './picoclaw/action-overlay.tsx';
 import { Screen } from './screen';
+import { StatsOverlay } from './stats-overlay.tsx';
 import { VirtualKeyboard } from './virtual-keyboard';
 
 export const Desktop = () => {
@@ -94,6 +95,7 @@ export const Desktop = () => {
             </Splitter>
           </div>
           <ActionOverlay />
+          <StatsOverlay />
           <Mouse />
           <Keyboard />
         </div>

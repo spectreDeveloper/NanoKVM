@@ -93,6 +93,7 @@ WireGuard UI:
 - Installs `/etc/init.d/S45wireguard` for Buildroot startup
 - Supports start, stop, restart, status, peer endpoint, allowed IPs, keepalive and MTU
 - Shows public key, latest handshake, RX/TX counters and runtime state
+- Shows a QR code for the saved `wg0.conf` and downloads the full config on explicit request
 - Avoids automatic firewall lockout rules; restrict LAN access only after VPN access is confirmed
 
 Microphone hardening:
@@ -110,6 +111,12 @@ VNC bridge:
 - Uses VNC authentication and requires a password before start
 - Binds to `127.0.0.1:5900` by default; expose it through WireGuard or SSH tunneling
 - Streams the existing KVM MJPEG capture as raw VNC framebuffer updates and maps VNC input to NanoKVM HID
+
+System statistics overlay:
+
+- New menu-bar stats button
+- Shows CPU usage, memory usage, load average, uptime, and current stream FPS
+- Polls `/api/vm/stats` only while the overlay is enabled
 
 See [WIREGUARD_UI.md](WIREGUARD_UI.md) for implementation and deployment details.
 See [VNC_BRIDGE.md](VNC_BRIDGE.md) for VNC limitations and safe deployment guidance.

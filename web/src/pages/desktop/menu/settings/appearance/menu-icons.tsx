@@ -1,6 +1,7 @@
 import { Switch } from 'antd';
 import { useAtom } from 'jotai';
 import {
+  ActivityIcon,
   DiscIcon,
   DownloadIcon,
   FileJsonIcon,
@@ -29,6 +30,7 @@ export const MenuIcons = () => {
     { key: 'wol', icon: <NetworkIcon size={16} /> },
     { key: 'picoclaw', icon: <Robot size={16} /> },
     { key: 'power', icon: <PowerIcon size={16} /> },
+    { key: 'stats', icon: <ActivityIcon size={16} /> },
     { key: 'fullscreen', icon: <MaximizeIcon size={16} />, label: 'fullscreen.toggle' },
     { key: 'collapse', icon: <XIcon size={16} />, label: 'menu.collapse' }
   ];

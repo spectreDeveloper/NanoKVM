@@ -233,6 +233,9 @@ const en = {
       input: 'Please enter the MAC',
       ok: 'Ok'
     },
+    stats: {
+      title: 'Stats'
+    },
     download: {
       title: 'Image Downloader',
       input: 'Please enter a remote image URL',

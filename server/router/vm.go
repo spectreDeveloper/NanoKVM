@@ -49,6 +49,8 @@ func vmRouter(r *gin.Engine) {
 	api.POST("/vm/microphone/block", service.BlockMicrophone)     // block microphone input
 	api.POST("/vm/microphone/unblock", service.UnblockMicrophone) // unblock microphone input
 
+	api.GET("/vm/stats", service.GetStats) // get system statistics
+
 	api.GET("/vm/swap", service.GetSwap)  // get swap file size
 	api.POST("/vm/swap", service.SetSwap) // set swap file size
 

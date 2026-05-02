@@ -30,6 +30,7 @@ func extensionsRouter(r *gin.Engine) {
 	api.GET("/wireguard/status", wg.GetStatus)          // get wireguard status
 	api.GET("/wireguard/config", wg.GetConfig)          // get wireguard config
 	api.POST("/wireguard/config", wg.SaveConfig)        // save wireguard config
+	api.GET("/wireguard/export", wg.ExportConfig)       // export wireguard config
 	api.POST("/wireguard/generate-key", wg.GenerateKey) // generate wireguard key pair
 	api.POST("/wireguard/start", wg.Start)              // start wireguard
 	api.POST("/wireguard/stop", wg.Stop)                // stop wireguard

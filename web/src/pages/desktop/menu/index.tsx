@@ -20,6 +20,7 @@ import { Power } from './power';
 import { Screen } from './screen';
 import { Script } from './script';
 import { Settings } from './settings';
+import { Stats } from './stats.tsx';
 import { Terminal } from './terminal';
 import { Wol } from './wol';
 
@@ -117,6 +118,7 @@ export const Menu = () => {
             )}
 
             <Settings />
+            {isEnabled('stats') && <Stats />}
             {isEnabled('fullscreen') && <Fullscreen />}
             {isEnabled('collapse') && <Collapse toggleMenu={setIsMenuExpanded} />}
           </div>

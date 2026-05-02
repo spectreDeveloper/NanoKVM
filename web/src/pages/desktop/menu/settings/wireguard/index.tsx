@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Alert, Button, Divider, Input, InputNumber, Popconfirm, Switch, message } from 'antd';
+import { Alert, Button, Divider, Input, InputNumber, Popconfirm, QRCode, Switch, message } from 'antd';
 import {
   CopyIcon,
+  DownloadIcon,
   KeyRoundIcon,
   LoaderCircleIcon,
   PlayIcon,
+  QrCodeIcon,
   RotateCwIcon,
   ShieldCheckIcon,
   SquareIcon
@@ -27,12 +29,21 @@ const defaultConfig: WireGuardConfig = {
   mtu: 1280
 };
 
-type LoadingAction = '' | 'loading' | 'saving' | 'generating' | 'starting' | 'stopping' | 'restarting';
+type LoadingAction =
+  | ''
+  | 'loading'
+  | 'saving'
+  | 'generating'
+  | 'exporting'
+  | 'starting'
+  | 'stopping'
+  | 'restarting';
 
 export const WireGuard = () => {
   const [config, setConfig] = useState<WireGuardConfig>(defaultConfig);
   const [status, setStatus] = useState<WireGuardStatus>();
   const [loading, setLoading] = useState<LoadingAction>('loading');
+  const [exportedConfig, setExportedConfig] = useState('');
   const [errMsg, setErrMsg] = useState('');
 
   useEffect(() => {
@@ -52,6 +63,7 @@ export const WireGuard = () => {
       if (configRsp.code === 0) {
         setConfig({ ...defaultConfig, ...configRsp.data, privateKey: '', peerPresharedKey: '' });
       }
+      setExportedConfig('');
     } catch (err: any) {
       setErrMsg(err?.message || 'Failed to load WireGuard status');
     } finally {
@@ -143,9 +155,56 @@ export const WireGuard = () => {
     navigator.clipboard.writeText(value).then(() => message.success('Copied'));
   }
 
+  async function fetchExportConfig(): Promise<string> {
+    const rsp = await api.exportConfig();
+    if (rsp.code !== 0) {
+      throw new Error(rsp.msg || 'Failed to export WireGuard config');
+    }
+    return rsp.data.config;
+  }
+
+  async function showExport() {
+    if (loading !== '') return;
+    setLoading('exporting');
+    setErrMsg('');
+
+    try {
+      const content = await fetchExportConfig();
+      setExportedConfig(content);
+    } catch (err: any) {
+      setErrMsg(err?.message || 'Failed to export WireGuard config');
+    } finally {
+      setLoading('');
+    }
+  }
+
+  async function downloadConfig() {
+    if (loading !== '') return;
+    setLoading('exporting');
+    setErrMsg('');
+
+    try {
+      const content = exportedConfig || (await fetchExportConfig());
+      setExportedConfig(content);
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'nanokvm-wg0.conf';
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err: any) {
+      setErrMsg(err?.message || 'Failed to download WireGuard config');
+    } finally {
+      setLoading('');
+    }
+  }
+
   const isBusy = loading !== '';
   const isRunning = status?.state === 'running';
   const isConfigured = status?.configured || config.privateKeySet;
+  const canExport = !!status?.configured;
 
   return (
     <div className="flex flex-col space-y-5">
@@ -238,6 +297,46 @@ export const WireGuard = () => {
             message="Do not restrict LAN access until WireGuard is tested"
             description="Save, start WireGuard, connect from a VPN client, then harden firewall rules from the shell. This page intentionally avoids automatic lockout rules."
           />
+
+          {canExport && (
+            <div className="flex flex-col space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-neutral-300">Export config</span>
+                <div className="flex space-x-2">
+                  <Popconfirm
+                    title="Show WireGuard QR code?"
+                    description="The QR code contains the private key from the stored wg0.conf."
+                    okText="Show"
+                    cancelText="Cancel"
+                    onConfirm={showExport}
+                    disabled={isBusy}
+                  >
+                    <Button
+                      icon={<QrCodeIcon size={16} />}
+                      loading={loading === 'exporting'}
+                      disabled={isBusy}
+                    >
+                      QR
+                    </Button>
+                  </Popconfirm>
+                  <Button
+                    icon={<DownloadIcon size={16} />}
+                    loading={loading === 'exporting'}
+                    disabled={isBusy}
+                    onClick={downloadConfig}
+                  >
+                    Download
+                  </Button>
+                </div>
+              </div>
+
+              {exportedConfig && (
+                <div className="flex justify-center rounded bg-white p-3">
+                  <QRCode value={exportedConfig} size={220} bordered={false} />
+                </div>
+              )}
+            </div>
+          )}
 
           <Divider className="opacity-50" />
 

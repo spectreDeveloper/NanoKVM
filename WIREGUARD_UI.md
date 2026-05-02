@@ -35,11 +35,14 @@ Authenticated endpoints under `/api/extensions`:
 GET  /wireguard/status
 GET  /wireguard/config
 POST /wireguard/config
+GET  /wireguard/export
 POST /wireguard/generate-key
 POST /wireguard/start
 POST /wireguard/stop
 POST /wireguard/restart
 ```
+
+`GET /wireguard/export` returns the full saved config for QR rendering and download. It is not called during normal page refresh. The UI fetches it only when the operator explicitly asks to show the QR code or download `nanokvm-wg0.conf`.
 
 ## Runtime Files
 
@@ -70,6 +73,7 @@ The init script creates `wg0`, applies the address, runs `wg setconf`, and bring
 - Endpoint input rejects whitespace and shell metacharacters.
 - Backend uses `exec.Command` with fixed arguments for runtime actions.
 - Private key is never returned by `GET /wireguard/config`.
+- Full config export is explicit because it contains the stored private key.
 - If the private key field is left blank on save, the existing private key is kept.
 - The page intentionally does not apply firewall lockout rules automatically.
 
@@ -119,6 +123,7 @@ For a quick device test:
 3. Ensure the firmware contains `wg`, `ip`, and kernel WireGuard support.
 4. Open `Settings -> WireGuard`.
 5. Generate a key, paste the server peer data, save, and start.
+6. Use the QR or Download controls only from a trusted browser session; exported configs include the private key.
 
 Recommended topology:
 
